@@ -535,7 +535,7 @@ st.markdown("""
     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; padding: 0 16px;">
         <span style="display: flex; align-items: center; gap: 8px;">
             <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1A1A1A;"></span>
-            <span>CONNECT WITH LLD: GnB Online Jekri Daeng</span>
+            <span>CONNECT WITH LLD: GnB Online CCSI CJ</span>
         </span>
         <span>SSV Sector KMZ Tool </span>
     </div>
@@ -832,7 +832,7 @@ with st.container(border=True):
     if menu == "SSV Spot Generator":
         st.markdown("""
         <div style="text-align: center; padding: 4px 0;">
-            <h1 style="font-family: 'Comfortaa', cursive; font-size: 1.35rem; font-weight: 800; margin: 0; color: #1A1A1A;">SSV Spot Generator</h1>
+            <h1 style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: #1A1A1A;">SSV Spot Generator</h1>
             <div class="subtitle">Buat file KMZ sektoral lengkap dengan garis azimuth dan panduan titik uji secara otomatis.</div>
         </div>
         """, unsafe_allow_html=True)
@@ -1022,7 +1022,7 @@ if menu == "Tilting Recommendation":
             '<div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #D6C7FF; border: 2px solid #1A1A1A; box-shadow: 3px 3px 0px #1A1A1A; margin-bottom: 12px;">'
             '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>'
             '</div>'
-            '<div style="font-family: \'Comfortaa\', cursive; font-weight: 800; font-size: 1.1rem; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>'
+            '<div style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>'
             '<p style="font-family: \'IBM Plex Mono\', monospace; font-size: 0.9rem; margin: 0;">Pilih salah satu <b>Site ID</b> pada kotak pencarian di atas untuk melihat dan mengunduh foto rekomendasi tilting.</p>'
             '</div>',
             unsafe_allow_html=True
@@ -1573,7 +1573,7 @@ else:
             '<div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #FFAE2B; border: 2px solid #1A1A1A; box-shadow: 3px 3px 0px #1A1A1A; margin-bottom: 12px;">'
             '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5C3.5 12.5 3 14.5 3 17"/><path d="M19.5 10.5c1 2 1.5 4 1.5 6.5"/><path d="M6 18h12"/><path d="M12 2v20"/><path d="m8 6 8 8"/><path d="m16 6-8 8"/></svg>'
             '</div>'
-            '<div style="font-family: \'Comfortaa\', cursive; font-weight: 800; font-size: 1.1rem; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>'
+            '<div style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>'
             '<p style="font-family: \'IBM Plex Mono\', monospace; font-size: 0.85rem; margin: 0; color: #4A4A4A;">Gunakan kotak pencarian di atas untuk memulai visualisasi dan generate KMZ.</p>'
             '</div>',
             unsafe_allow_html=True
