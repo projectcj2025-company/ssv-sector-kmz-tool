@@ -1,0 +1,14 @@
+streamlit>=1.35.0
+pandas
+numpy
+simplekml
+shapely
+pyproj
+folium
+streamlit-folium
+plotly
+geopy
+reportlab
+fpdf2
+gdown
+Flask==3.0.0
