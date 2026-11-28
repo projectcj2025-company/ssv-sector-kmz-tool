@@ -36,7 +36,7 @@ MASCOT_PATH = os.path.join(os.path.dirname(__file__), "assets", "mascot_menara.s
 mascot_icon = MASCOT_PATH if os.path.exists(MASCOT_PATH) else None
 
 st.set_page_config(
-    page_title="SSV Tool",
+    page_title="SSV Sector KMZ Tool",
     page_icon=mascot_icon,
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -51,14 +51,13 @@ if os.path.exists(MASCOT_PATH):
         MASCOT_B64 = ""
 
 # ==============================
-# [UI-ONLY] SAWERIA-INSPIRED NEO-BRUTALISM CSS (ROBUST LOCAL & CLOUD, ZERO EMOJIS)
+# [UI-ONLY] SAWERIA-INSPIRED NEO-BRUTALISM CSS (CLEAN SANS-SERIF TYPOGRAPHY)
 # ==============================
-# Minimum Streamlit Version Required: Streamlit >= 1.35.0 (for native Material Symbols & robust selector support)
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Comfortaa:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* 1. Global Light Theme Enforcement (Resistant to System & Cloud Dark Mode) */
+/* 1. Global Light Theme Enforcement */
 :root {
     color-scheme: light !important;
     --primary-amber: #FFAE2B;
@@ -81,12 +80,12 @@ st.markdown("""
 }
 
 html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
     color: #1A1A1A !important;
     background-color: #F8F9F8 !important;
 }
 
-/* 2. Container Padding & Header Overlay Protection (Prevents Banner from Covering Hero) */
+/* 2. Container Padding & Header Overlay Protection */
 [data-testid="stHeader"], header[data-testid="stHeader"] {
     background: transparent !important;
     height: 0px !important;
@@ -99,7 +98,7 @@ html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-te
 [data-testid="stMainBlockContainer"],
 [data-testid="block-container"] {
     max-width: 1200px !important;
-    padding-top: 86px !important; /* Banner height + 48px clearance for hero */
+    padding-top: 86px !important;
     padding-bottom: 60px !important;
     padding-left: 20px !important;
     padding-right: 20px !important;
@@ -109,7 +108,7 @@ html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-te
     .block-container,
     [data-testid="stMainBlockContainer"],
     [data-testid="block-container"] {
-        padding-top: 104px !important; /* Extra room when banner text wraps on small screens */
+        padding-top: 104px !important;
         padding-left: 14px !important;
         padding-right: 14px !important;
     }
@@ -125,9 +124,10 @@ html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-te
     background: #FFAE2B;
     border-bottom: 2.5px solid #1A1A1A;
     padding: 8px 0;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.76rem;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.8rem;
     font-weight: 700;
+    letter-spacing: -0.01em;
     color: #1A1A1A;
     z-index: 999999;
     box-shadow: 0 2px 0px rgba(0,0,0,0.1);
@@ -166,24 +166,24 @@ html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"], [data-te
     }
 }
 .hero-title {
-    font-family: 'Comfortaa', cursive, sans-serif !important;
-    font-size: clamp(2rem, 5vw, 2.7rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: clamp(2rem, 5vw, 2.75rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
     color: #1A1A1A !important;
-    margin: 0 0 4px 0;
-    text-transform: uppercase;
+    margin: 0 0 5px 0;
 }
 .hero-subtitle {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #4A4A4A !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #525252 !important;
     margin: 0;
-    letter-spacing: 0.04em;
 }
 
-/* 5. Streamlit Native Container Borders (Neo-Brutalist Cards) */
+/* 5. Streamlit Native Container Borders */
 div[data-testid="stVerticalBlockBorderWrapper"],
 .stVerticalBlockBorderWrapper {
     background-color: #FFFFFF !important;
@@ -195,13 +195,13 @@ div[data-testid="stVerticalBlockBorderWrapper"],
     position: relative !important;
 }
 
-/* Attached Card Tab (Anchored firmly inside container) */
+/* Attached Card Tab */
 .card-attached-tab {
     position: absolute !important;
     top: -14px !important;
     right: 20px !important;
-    font-family: 'IBM Plex Mono', monospace !important;
-    font-size: 0.72rem !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 0.74rem !important;
     font-weight: 700 !important;
     text-transform: lowercase !important;
     padding: 3px 12px !important;
@@ -209,7 +209,7 @@ div[data-testid="stVerticalBlockBorderWrapper"],
     border-radius: 4px !important;
     box-shadow: 2.5px 2.5px 0px #1A1A1A !important;
     z-index: 10 !important;
-    letter-spacing: 0.02em !important;
+    letter-spacing: -0.01em !important;
 }
 .card-attached-tab.amber { background-color: #FFAE2B !important; color: #1A1A1A !important; }
 .card-attached-tab.toska { background-color: #8DD3DB !important; color: #1A1A1A !important; }
@@ -218,22 +218,24 @@ div[data-testid="stVerticalBlockBorderWrapper"],
 .card-attached-tab.lavender { background-color: #D6C7FF !important; color: #1A1A1A !important; }
 
 .subtitle {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: #4A4A4A !important;
-    font-weight: 500;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.88rem;
+    color: #525252 !important;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     margin-top: 4px;
 }
 
-/* 6. Robust Tab Navigation Buttons (Prevents Red Active Tab on Cloud) */
+/* 6. Robust Tab Navigation Buttons */
 div[data-testid="column"] div[data-testid="stButton"] > button,
 div[data-testid="column"] button[data-testid="baseButton-secondary"],
 div[data-testid="column"] button[kind="secondary"] {
     width: 100% !important;
     height: 48px !important;
-    font-family: 'Comfortaa', cursive, sans-serif !important;
-    font-size: 0.88rem !important;
-    font-weight: 800 !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
     border: 2px solid #1A1A1A !important;
     border-radius: 6px !important;
     background-color: #FFFFFF !important;
@@ -287,7 +289,7 @@ div[data-testid="column"]:nth-of-type(4) div[data-testid="stButton"] > button[ki
     transform: translate(3px, 3px) !important;
 }
 
-/* 7. Robust Material Symbols & Icons (Always #1A1A1A) */
+/* 7. Robust Material Symbols & Icons */
 span[data-testid="stIconMaterial"],
 div[data-testid="stButton"] span[data-testid="stIconMaterial"],
 div[data-testid="stDownloadButton"] span[data-testid="stIconMaterial"],
@@ -299,7 +301,7 @@ button span[data-testid="stIconMaterial"],
     vertical-align: middle !important;
 }
 
-/* 8. Sync Data Button Styling (Lavender with 5px hard shadow) */
+/* 8. Sync Data Button Styling */
 div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="column"]:nth-of-type(2) div[data-testid="stButton"] > button,
 div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="column"]:nth-of-type(2) button {
     background-color: #D4C8E8 !important;
@@ -307,8 +309,8 @@ div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="column"]:nth-of
     border: 2px solid #1A1A1A !important;
     border-radius: 6px !important;
     box-shadow: 5px 5px 0px #1A1A1A !important;
-    font-family: 'IBM Plex Mono', monospace !important;
-    font-weight: 800 !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-weight: 700 !important;
     font-size: 0.88rem !important;
     height: 44px !important;
 }
@@ -317,7 +319,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] div[data-testid="column"]:nth-of
     box-shadow: 3px 3px 0px #1A1A1A !important;
 }
 
-/* 9. Selectbox & Dropdown Popover (Resistant to Cloud Dark Mode) */
+/* 9. Selectbox & Dropdown Popover */
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
 div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
@@ -334,11 +336,10 @@ div[data-baseweb="select"]:focus-within > div {
 div[data-baseweb="select"] *,
 div[data-baseweb="select"] span {
     color: #1A1A1A !important;
-    font-family: 'IBM Plex Mono', monospace !important;
-    font-weight: 600 !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 500 !important;
 }
 
-/* BaseWeb Popover dropdown menu at body root */
 div[data-baseweb="popover"],
 div[data-baseweb="menu"],
 ul[role="listbox"] {
@@ -351,7 +352,7 @@ ul[role="listbox"] {
 li[role="option"] {
     background-color: #FFFFFF !important;
     color: #1A1A1A !important;
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
 }
 li[role="option"]:hover,
 li[aria-selected="true"] {
@@ -387,26 +388,27 @@ li[aria-selected="true"] {
     min-width: 0;
 }
 .bento-chip-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #1A1A1A !important;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 3px;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #333333 !important;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
 }
 .bento-chip-val {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 1rem;
-    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: #1A1A1A !important;
     overflow-wrap: anywhere;
     white-space: normal;
 }
 .bento-chip-val-coord {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: #1A1A1A !important;
     overflow-wrap: anywhere;
     white-space: normal;
@@ -429,8 +431,8 @@ li[aria-selected="true"] {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.8rem;
     font-weight: 600;
     color: #1A1A1A !important;
 }
@@ -443,17 +445,17 @@ li[aria-selected="true"] {
     flex-shrink: 0;
 }
 
-/* 12. Symmetrical Download Buttons (Amber KMZ & Toska PDF) */
+/* 12. Symmetrical Download Buttons */
 div[data-testid="stDownloadButton"] > button,
 button[data-testid="baseButton-primary"]:has([data-testid="stIconMaterial"]) {
     min-height: 56px !important;
     height: 56px !important;
     border: 2.5px solid #1A1A1A !important;
     border-radius: 6px !important;
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
     font-size: 1rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.02em !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
     box-shadow: 5px 5px 0px #1A1A1A !important;
     transition: all 0.12s ease !important;
     display: flex !important;
@@ -471,15 +473,15 @@ div[data-testid="stDownloadButton"] > button:active {
     box-shadow: 0px 0px 0px #1A1A1A !important;
 }
 div[data-testid="column"]:nth-of-type(1) div[data-testid="stDownloadButton"] > button {
-    background-color: #FFAE2B !important; /* Amber for KMZ */
+    background-color: #FFAE2B !important;
     color: #1A1A1A !important;
 }
 div[data-testid="column"]:nth-of-type(2) div[data-testid="stDownloadButton"] > button {
-    background-color: #8DD3DB !important; /* Toska for PDF */
+    background-color: #8DD3DB !important;
     color: #1A1A1A !important;
 }
 
-/* 13. Status Widget & Alerts (Flat Mint with Dark Border) */
+/* 13. Status Widget & Alerts */
 div[data-testid="stStatusWidget"],
 div[data-testid="stAlert"] {
     background-color: #A9D6A0 !important;
@@ -487,14 +489,14 @@ div[data-testid="stAlert"] {
     border-radius: 8px !important;
     box-shadow: 4px 4px 0px #1A1A1A !important;
     margin-bottom: 16px !important;
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
     color: #1A1A1A !important;
 }
 div[data-testid="stStatusWidget"] *,
 div[data-testid="stAlert"] * {
     color: #1A1A1A !important;
-    font-family: 'Comfortaa', 'IBM Plex Mono', monospace !important;
-    font-weight: 700 !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-weight: 600 !important;
 }
 div[data-testid="stStatusWidget"] svg,
 div[data-testid="stAlert"] svg {
@@ -502,7 +504,7 @@ div[data-testid="stAlert"] svg {
     stroke: #1A1A1A !important;
 }
 
-/* 14. Expander & Textarea Neo-Brutalism */
+/* 14. Expander & Textarea */
 div[data-testid="stExpander"] {
     background-color: #FFFFFF !important;
     border: 2px solid #1A1A1A !important;
@@ -511,7 +513,7 @@ div[data-testid="stExpander"] {
     margin-bottom: 14px !important;
 }
 div[data-testid="stExpander"] summary {
-    font-family: 'Comfortaa', cursive !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
     font-weight: 700 !important;
     color: #1A1A1A !important;
 }
@@ -521,7 +523,7 @@ div[data-testid="stTextInput"] input {
     border: 2px solid #1A1A1A !important;
     border-radius: 6px !important;
     box-shadow: 4px 4px 0px #1A1A1A !important;
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
     color: #1A1A1A !important;
 }
 </style>
@@ -535,7 +537,7 @@ st.markdown("""
             <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1A1A1A;"></span>
             <span>CONNECT WITH LLD: GnB Online Jekri Daeng</span>
         </span>
-        <span>SSV TOOL // #sudahpastibagus </span>
+        <span>SSV Sector KMZ Tool </span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -546,8 +548,8 @@ st.markdown(f"""
     <div class="hero-mascot-container">
         <img src="data:image/svg+xml;base64,{MASCOT_B64}" alt="Menara - Maskot SSV Tool" class="hero-mascot-img" />
     </div>
-    <h1 class="hero-title">SSV TOOL</h1>
-    <p class="hero-subtitle">Back To Nature</p>
+    <h1 class="hero-title">SSV Sector KMZ Tool</h1>
+    <p class="hero-subtitle">Update LLD Fist</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1582,6 +1584,6 @@ else:
 # ==============================
 st.markdown("""
 <div style="margin-top: 48px; padding-top: 18px; border-top: 1.5px solid #1A1A1A; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; font-weight: 600; color: #4A4A4A;">
-    Made with 💙 by Yusuf Nurhuda , LIKE KOMEN AND SUBREK 
+    Made with creative by CCSI CJ  
 </div>
 """, unsafe_allow_html=True)
