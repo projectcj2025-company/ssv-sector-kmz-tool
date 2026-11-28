@@ -1017,16 +1017,15 @@ if menu == "Tilting Recommendation":
                 ''', unsafe_allow_html=True)
             
     else:
-        st.markdown(
-            '<div style="text-align: center; color: #4A4A4A; padding: 48px 24px; border: 1.5px dashed #1A1A1A; border-radius: 8px; background: #FFFFFF; box-shadow: 4px 4px 0px #1A1A1A;">'
-            '<div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #FFAE2B; border: 2px solid #1A1A1A; box-shadow: 3px 3px 0px #1A1A1A; margin-bottom: 12px;">'
-            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5C3.5 12.5 3 14.5 3 17"/><path d="M19.5 10.5c1 2 1.5 4 1.5 6.5"/><path d="M6 18h12"/><path d="M12 2v20"/><path d="m8 6 8 8"/><path d="m16 6-8 8"/></svg>'
-            '</div>'
-            '<div style="font-family: \'Plus Jakarta Sans\', \'Inter\', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>'
-            '<p style="font-family: \'Inter\', \'Plus Jakarta Sans\', sans-serif; font-size: 0.85rem; margin: 0; color: #4A4A4A;">Gunakan kotak pencarian di atas untuk memulai visualisasi dan generate KMZ.</p>'
-            '</div>',
-            unsafe_allow_html=True
-        )
+        st.markdown("""
+        <div style="text-align: center; color: #4A4A4A; padding: 48px 24px; border: 1.5px dashed #1A1A1A; border-radius: 8px; background: #FFFFFF; box-shadow: 4px 4px 0px #1A1A1A;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #FFAE2B; border: 2px solid #1A1A1A; box-shadow: 3px 3px 0px #1A1A1A; margin-bottom: 12px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5C3.5 12.5 3 14.5 3 17"/><path d="M19.5 10.5c1 2 1.5 4 1.5 6.5"/><path d="M6 18h12"/><path d="M12 2v20"/><path d="m8 6 8 8"/><path d="m16 6-8 8"/></svg>
+            </div>
+            <div style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: #1A1A1A; margin-bottom: 4px;">Pilih Site ID</div>
+            <p style="font-family: 'Inter', 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; margin: 0; color: #4A4A4A;">Gunakan kotak pencarian di atas untuk memulai visualisasi dan generate KMZ.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
 # ==============================
 # TOOL KONTROL: SPOT CHECKER & SPOT GENERATOR
