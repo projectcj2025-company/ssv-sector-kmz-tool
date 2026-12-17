@@ -556,15 +556,16 @@ st.markdown(f"""
 # ==============================
 # URL CSV & DATA CLEANSING (EXACT CUSTOMER TEMPLATE)
 # ==============================
-SHEET_URL = "https://docs.google.com/spreadsheets/d/1hyvLSoWYgO9zV_zJJDjVEwUdIvfDcB7C7K74O-HPbyU/export?format=csv&gid=118124849"
+SHEET_URL = "https://docs.google.com/spreadsheets/d/1hyvLSoWYgO9zV_zJJDjVEwUdIvfDcB7C7K74O-HPbyU/export?format=csv&gid=0"
 
 @st.cache_data(ttl=600)
 def load_and_clean_data(url):
     try:
         df_sumber = pd.read_csv(url)
     except Exception:
-        fallback_url = "https://docs.google.com/spreadsheets/d/1hyvLSoWYgO9zV_zJJDjVEwUdIvfDcB7C7K74O-HPbyU/gviz/tq?tqx=out:csv&gid=118124849"
+        fallback_url = "https://docs.google.com/spreadsheets/d/1hyvLSoWYgO9zV_zJJDjVEwUdIvfDcB7C7K74O-HPbyU/gviz/tq?tqx=out:csv&gid=0"
         df_sumber = pd.read_csv(fallback_url)
+
 
     df_sumber.columns = df_sumber.columns.str.replace('\n', ' ', regex=False).str.replace(' +', ' ', regex=True).str.strip()
 
